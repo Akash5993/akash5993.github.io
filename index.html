@@ -234,7 +234,7 @@ footer { padding-block: 32px 48px; border-top: 1px solid var(--line); color: var
         </div>
       </div>
 
-      <div class="term" role="img" aria-label="Test run output: UI framework 6 tests passed, API framework 16 tests passed">
+      <div class="term" role="img" aria-label="Test run output: Selenium UI framework 6 tests passed, REST Assured API framework 16 tests passed, Playwright UI framework 10 tests passed">
         <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span></div>
 <pre><span class="t-dim">$ cd selenium-java-testng-framework</span>
 <span class="t-dim">$ mvn test -Dheadless=true</span>
@@ -246,6 +246,12 @@ Tests run: 6, Failures: 0, Errors: 0
 <span class="t-dim">$ mvn test</span>
 Running API Automation Suite
 Tests run: 16, Failures: 0, Errors: 0
+<span class="t-pass">BUILD SUCCESS</span>
+
+<span class="t-dim">$ cd ../Playwright-Java</span>
+<span class="t-dim">$ mvn test</span>
+Running UI Suite (parallel by class)
+Tests run: 10, Failures: 0, Errors: 0
 <span class="t-pass">BUILD SUCCESS</span></pre>
       </div>
     </div>
@@ -375,6 +381,12 @@ Tests run: 16, Failures: 0, Errors: 0
           </ul>
         </div>
         <div class="skill-group">
+          <h3>AI in quality engineering</h3>
+          <ul class="chips">
+            <li>Agentic test development</li><li>Claude Code</li><li>Playwright MCP</li><li>Human review gates</li>
+          </ul>
+        </div>
+        <div class="skill-group">
           <h3>App development</h3>
           <ul class="chips">
             <li>React</li><li>React Native (Expo)</li><li>Node.js</li><li>Express</li><li>Firebase</li><li>Supabase</li>
@@ -388,7 +400,7 @@ Tests run: 16, Failures: 0, Errors: 0
     <div class="wrap">
       <div class="block-head">
         <h2>Open-source sample frameworks</h2>
-        <p>The frameworks I build at work belong to clients, so these two public ones show how I structure automation. Both run in CI on Jenkins and GitHub Actions.</p>
+        <p>The frameworks I build at work belong to clients, so these public ones show how I structure automation. Each has Jenkins and GitHub Actions pipelines; the badges show the latest CI status.</p>
       </div>
       <div class="cards two">
 
@@ -435,6 +447,29 @@ Tests run: 16, Failures: 0, Errors: 0
           <div class="card-foot">
             <a href="https://github.com/Akash5993/rest-assured-api-framework" rel="noopener">View on GitHub →</a>
             <img src="https://github.com/Akash5993/rest-assured-api-framework/actions/workflows/api-tests.yml/badge.svg" alt="CI status for the REST Assured API framework" loading="lazy">
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Playwright UI Framework</h3>
+            <span class="status pass">10 tests passing</span>
+          </div>
+          <p class="what">The same e-commerce flows as the Selenium framework, rebuilt in Playwright for Java with an agentic workflow, so the two can be compared side by side.</p>
+          <ul class="points">
+            <li>Built with Claude Code and the Playwright MCP server: the agent explored the live app, and I reviewed and approved each phase</li>
+            <li>Mirrors the Selenium design: config Singleton, browser Factory, ThreadLocal managers, fluent page objects</li>
+            <li>Auto-waiting and web-first assertions, with no explicit waits or <code>Thread.sleep</code></li>
+            <li>A Playwright trace for every test, plus a screenshot on failure</li>
+            <li>Mutation-checked: a deliberately wrong price or sort order fails exactly the right tests</li>
+            <li>No retry listener, by design, so flaky tests stay visible</li>
+          </ul>
+          <ul class="chips">
+            <li>Java 17</li><li>Playwright 1.49</li><li>TestNG</li><li>Maven</li><li>Playwright MCP</li><li>Claude Code</li><li>GitHub Actions</li><li>Jenkins</li>
+          </ul>
+          <div class="card-foot">
+            <a href="https://github.com/Akash5993/Playwright-Java" rel="noopener">View on GitHub →</a>
+            <img src="https://github.com/Akash5993/Playwright-Java/actions/workflows/ui-tests.yml/badge.svg" alt="CI status for the Playwright UI framework" loading="lazy">
           </div>
         </article>
 
