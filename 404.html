@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Akash Thakur</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315314b'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Same tokens as index.html; the page is the site's test-run panel reporting one failed assertion. */
+:root {
+  --bg: #f5f6f3; --surface: #ffffff; --fg: #14181e; --muted: #5b6370; --line: #dde1da;
+  --accent: #15314b; --accent-ink: #ffffff; --link: #1d5f96;
+  --term-bg: #15314b; --term-fg: #e7edf3; --term-dim: #93a6b8; --term-fail: #ff9b8f;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116; --surface: #151a21; --fg: #e5e9ef; --muted: #9aa4b2; --line: #262d37;
+    --accent: #cfe0f0; --accent-ink: #0e1116; --link: #8cc0ea;
+    --term-bg: #0a0d11; --term-fg: #dbe3ec; --term-dim: #7d8a99; --term-fail: #f2756a;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--fg); font: 17px/1.6 var(--font-body); }
+main { width: min(620px, 100%); padding: 32px 20px; display: grid; gap: 20px; }
+h1 { font: 800 clamp(32px, 6vw, 48px)/1.05 var(--font-display); letter-spacing: -0.02em; margin: 0; }
+p { margin: 0; color: var(--muted); }
+.term { background: var(--term-bg); color: var(--term-fg); border-radius: 12px; padding: 18px 20px; font: 13.5px/1.75 var(--font-mono); overflow-x: auto; }
+.term pre { margin: 0; font: inherit; white-space: pre; }
+.t-dim { color: var(--term-dim); }
+.t-fail { color: var(--term-fail); }
+.btn { justify-self: start; display: inline-block; padding: 10px 18px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 500; font-size: 15px; }
+.btn:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="term" role="img" aria-label="Test output: expected status 200, but was 404">
+<pre><span class="t-dim">$ curl -s -o /dev/null -w "%{http_code}" this-page</span>
+<span class="t-fail">expected: 200</span>
+<span class="t-fail"> but was: 404</span></pre>
+  </div>
+  <h1>This page doesn't exist</h1>
+  <p>The link may be old or mistyped. Everything on the site is reachable from the home page.</p>
+  <a class="btn" href="/">Go to the home page</a>
+</main>
+</body>
+</html>

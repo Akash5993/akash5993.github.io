@@ -3,11 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akash Thakur · SDET</title>
-<meta name="description" content="Akash Thakur, SDET with 10+ years building test automation frameworks from scratch in Java, TypeScript and C#. Playwright, Selenium, BDD, CI/CD, plus web and mobile apps.">
-<meta property="og:title" content="Akash Thakur · SDET">
-<meta property="og:description" content="SDET with 10+ years building test automation frameworks from scratch, plus real web and mobile apps.">
+<title>Akash Thakur · Quality Engineering</title>
+<meta name="description" content="Akash Thakur, quality engineering leader with 10+ years in test automation. Sets automation standards for a 20-engineer QA function, stays hands-on in Playwright, and builds test environments with masked test data and AI agents under approval gates.">
+<link rel="canonical" href="https://akash5993.github.io/">
+<meta property="og:title" content="Akash Thakur · Quality Engineering">
+<meta property="og:description" content="Quality engineering leader with 10+ years in test automation: automation standards, test environments and test data, still hands-on in the code.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://akash5993.github.io/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Akash Thakur",
+  "jobTitle": "Assistant Manager, QA Engineering",
+  "url": "https://akash5993.github.io/",
+  "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN" },
+  "sameAs": ["https://github.com/Akash5993", "https://www.linkedin.com/in/akash-thakur-00a0a377/"],
+  "knowsAbout": ["Quality engineering", "Test automation", "Playwright", "Selenium", "Test data management", "Test environments", "Service virtualization", "CI/CD"]
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315314b'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,6 +77,8 @@ body {
 }
 a { color: var(--link); text-underline-offset: 3px; }
 a:focus-visible, .btn:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 10; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 500; }
+.skip:focus { top: 12px; }
 .wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
 
 /* Header */
@@ -197,6 +214,8 @@ footer { padding-block: 32px 48px; border-top: 1px solid var(--line); color: var
 </head>
 <body>
 
+<a class="skip" href="#top">Skip to content</a>
+
 <header class="top">
   <div class="wrap">
     <a class="mark" href="#top"><strong>akash</strong>thakur</a>
@@ -205,7 +224,8 @@ footer { padding-block: 32px 48px; border-top: 1px solid var(--line); color: var
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#frameworks">Projects</a></li>
+        <li><a href="#test-environments">Projects</a></li>
+        <li><a href="#apps">Apps</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -219,8 +239,8 @@ footer { padding-block: 32px 48px; border-top: 1px solid var(--line); color: var
       <div class="hero-text">
         <p class="eyebrow">Pune, India</p>
         <h1>Akash Thakur</h1>
-        <p class="role">SDET who also builds apps</p>
-        <p class="intro">10+ years building test automation frameworks from scratch in Java, TypeScript and C#. I lead hands-on Playwright automation across five applications and set automation standards for a 20-engineer QA function. Outside work, I build real web and mobile apps.</p>
+        <p class="role">Quality engineering leader who still writes the code</p>
+        <p class="intro">10+ years in test automation. I set automation standards for a 20-engineer QA function and lead hands-on Playwright automation across five applications. My latest project is a test environment an AI agent can run end to end, with masked test data and human approval gates.</p>
         <div class="actions">
           <a class="btn primary" href="https://www.linkedin.com/in/akash-thakur-00a0a377/" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -234,9 +254,15 @@ footer { padding-block: 32px 48px; border-top: 1px solid var(--line); color: var
         </div>
       </div>
 
-      <div class="term" role="img" aria-label="Test run output: Selenium UI framework 6 tests passed, REST Assured API framework 16 tests passed, Playwright UI framework 10 tests passed">
+      <div class="term" role="img" aria-label="Test run output: agentic test environment 17 tests passed, Selenium UI framework 6 tests passed, REST Assured API framework 16 tests passed, Playwright UI framework 10 tests passed">
         <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span></div>
-<pre><span class="t-dim">$ cd selenium-java-testng-framework</span>
+<pre><span class="t-dim">$ cd agentic-test-env</span>
+<span class="t-dim">$ bash scripts/run-all.sh</span>
+Tests run: 15, Failures: 0, Errors: 0
+Tests run: 2, Failures: 0, Errors: 0
+<span class="t-pass">RESULT: ALL PASSED</span>
+
+<span class="t-dim">$ cd ../selenium-java-testng-framework</span>
 <span class="t-dim">$ mvn test -Dheadless=true</span>
 Running UI Suite (3 parallel threads)
 Tests run: 6, Failures: 0, Errors: 0
@@ -275,7 +301,7 @@ Tests run: 10, Failures: 0, Errors: 0
       </div>
       <div class="prose">
         <p>I'm an SDET with 10+ years building test automation frameworks from scratch in Java, TypeScript and C#. I shipped a BDD framework for a platform managing 1.4M+ vehicles, automated a canvas-rendered trading UI with no addressable DOM, and built CI/CD test pipelines in Jenkins and Azure DevOps.</p>
-        <p>Today I'm hands-on in Playwright with TypeScript across five applications, while setting automation standards for a 20-engineer QA function. I'm deliberately choosing a hands-on engineering track over a management one.</p>
+        <p>Today I set automation standards, review automation code and mentor engineers across a 20-engineer QA function, while staying hands-on in Playwright with TypeScript across five applications. I want to lead quality engineering: automation strategy, test environments and test data that teams can trust, run by someone who still writes the code.</p>
         <p>I'm completing an M.Tech in AI &amp; Machine Learning (2026), focused on LLM evaluation and testing. Outside work, I build web and mobile apps end to end. Building software shows me where it breaks; automation is how I make sure it doesn't.</p>
       </div>
     </div>
@@ -345,6 +371,18 @@ Tests run: 10, Failures: 0, Errors: 0
       </div>
       <div class="skills">
         <div class="skill-group">
+          <h3>Quality engineering leadership</h3>
+          <ul class="chips">
+            <li>Automation standards</li><li>Code review</li><li>Mentoring</li><li>Team leadership</li><li>Defect triage</li><li>Release gates</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Test environments &amp; data</h3>
+          <ul class="chips">
+            <li>Environment as code</li><li>Docker Compose</li><li>Test data management</li><li>Data masking</li><li>Service virtualization</li><li>WireMock</li><li>PostgreSQL</li>
+          </ul>
+        </div>
+        <div class="skill-group">
           <h3>Automation frameworks</h3>
           <ul class="chips">
             <li>Playwright</li><li>Selenium WebDriver</li><li>TestNG</li><li>SpecFlow</li><li>Cucumber</li><li>Tosca</li><li>UFT</li>
@@ -365,7 +403,7 @@ Tests run: 10, Failures: 0, Errors: 0
         <div class="skill-group">
           <h3>API, data &amp; performance</h3>
           <ul class="chips">
-            <li>REST API automation</li><li>REST Assured</li><li>Database validation</li><li>Service virtualization</li><li>JMeter</li>
+            <li>REST API automation</li><li>REST Assured</li><li>Database validation</li><li>JMeter</li>
           </ul>
         </div>
         <div class="skill-group">
@@ -383,15 +421,50 @@ Tests run: 10, Failures: 0, Errors: 0
         <div class="skill-group">
           <h3>AI in quality engineering</h3>
           <ul class="chips">
-            <li>Agentic test development</li><li>Claude Code</li><li>Playwright MCP</li><li>Human review gates</li>
+            <li>Agentic test development</li><li>Claude Code</li><li>Playwright MCP</li><li>Human review gates</li><li>Agent guardrails &amp; audit trails</li>
           </ul>
         </div>
         <div class="skill-group">
           <h3>App development</h3>
           <ul class="chips">
-            <li>React</li><li>React Native (Expo)</li><li>Node.js</li><li>Express</li><li>Firebase</li><li>Supabase</li>
+            <li>React</li><li>React Native (Expo)</li><li>Node.js</li><li>Express</li><li>Spring Boot</li><li>Firebase</li><li>Supabase</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="test-environments">
+    <div class="wrap">
+      <div class="block-head">
+        <h2>Test environments &amp; data</h2>
+        <p>Beyond test scripts: an environment that provisions itself, serves masked test data on demand and is operated by an AI agent under guardrails.</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Agentic Test Environment</h3>
+            <span class="status pass">17 tests passing</span>
+          </div>
+          <p class="what">An AI agent provisions a banking test environment, prepares masked test data, generates a credit-check stub from that data and runs smoke tests, with approval gates and an audit trail.</p>
+          <ul class="points">
+            <li>Environment as code: Spring Boot API, Postgres and WireMock, with health checks that prove each service answers correctly</li>
+            <li>Test Data as a Service: deterministic masking into a golden copy, plus reset, clone and reserve, so parallel runs never share data</li>
+            <li>The WireMock stub is generated from the same database rows the tests use, so it can't disagree with the data</li>
+            <li>One command runs 17 tests (API smoke, SQL checks, data layer), mutation-checked with three planted bugs</li>
+            <li>Claude Code agent follows a runbook; reset and teardown need human approval, volume deletion is blocked, and every action is audited</li>
+          </ul>
+          <ul class="chips">
+            <li>Java 17</li><li>Spring Boot 3</li><li>PostgreSQL</li><li>WireMock</li><li>Docker Compose</li><li>REST Assured</li><li>JUnit 5</li><li>Claude Code</li><li>GitHub Actions</li>
+          </ul>
+          <div class="card-foot">
+            <a href="agentic-test-env.html">Read the visual explainer →</a>
+            <a href="https://github.com/Akash5993/agentic-test-env" rel="noopener">View on GitHub →</a>
+            <img src="https://github.com/Akash5993/agentic-test-env/actions/workflows/ci.yml/badge.svg" alt="CI status for the agentic test environment" loading="lazy">
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -477,46 +550,11 @@ Tests run: 10, Failures: 0, Errors: 0
     </div>
   </section>
 
-  <section class="block" id="test-environments">
-    <div class="wrap">
-      <div class="block-head">
-        <h2>Test environments &amp; data</h2>
-        <p>Beyond test scripts: an environment that provisions itself, serves masked test data on demand and is operated by an AI agent under guardrails.</p>
-      </div>
-      <div class="cards">
-
-        <article class="card">
-          <div class="card-top">
-            <h3>Agentic Test Environment</h3>
-            <span class="status pass">17 tests passing</span>
-          </div>
-          <p class="what">An AI agent provisions a banking test environment, prepares masked test data, generates a credit-check stub from that data and runs smoke tests, with approval gates and an audit trail.</p>
-          <ul class="points">
-            <li>Environment as code: Spring Boot API, Postgres and WireMock, with health checks that prove each service answers correctly</li>
-            <li>Test Data as a Service: deterministic masking into a golden copy, plus reset, clone and reserve, so parallel runs never share data</li>
-            <li>The WireMock stub is generated from the same database rows the tests use, so it can't disagree with the data</li>
-            <li>One command runs 17 tests (API smoke, SQL checks, data layer), mutation-checked with three planted bugs</li>
-            <li>Claude Code agent follows a runbook; reset and teardown need human approval, volume deletion is blocked, and every action is audited</li>
-          </ul>
-          <ul class="chips">
-            <li>Java 17</li><li>Spring Boot 3</li><li>PostgreSQL</li><li>WireMock</li><li>Docker Compose</li><li>REST Assured</li><li>JUnit 5</li><li>Claude Code</li><li>GitHub Actions</li>
-          </ul>
-          <div class="card-foot">
-            <a href="agentic-test-env.html">Read the visual explainer →</a>
-            <a href="https://github.com/Akash5993/agentic-test-env" rel="noopener">View on GitHub →</a>
-            <img src="https://github.com/Akash5993/agentic-test-env/actions/workflows/ci.yml/badge.svg" alt="CI status for the agentic test environment" loading="lazy">
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
   <section class="block" id="apps">
     <div class="wrap">
       <div class="block-head">
         <h2>Apps I've built</h2>
-        <p>Real products, from a live business system to mobile apps in active development. I'm happy to walk through the code in an interview.</p>
+        <p>Real products, from a live business system to mobile apps in active development. Happy to walk through the code on request.</p>
       </div>
       <div class="cards two">
 
@@ -607,7 +645,7 @@ Tests run: 10, Failures: 0, Errors: 0
     <div class="wrap">
       <div class="block-head">
         <h2>Contact</h2>
-        <p>Open to hands-on SDET and test automation roles.</p>
+        <p>Open to quality engineering leadership roles: automation strategy, test environments and test data management.</p>
       </div>
       <ul class="contact-list">
         <li><span>Email</span> <a href="mailto:er.akashthakur@yahoo.com">er.akashthakur@yahoo.com</a></li>
