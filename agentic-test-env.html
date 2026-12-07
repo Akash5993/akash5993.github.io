@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Test Environment · Akash Thakur</title>
+<meta name="description" content="An AI agent provisions a banking test environment, prepares masked test data, generates a credit-check stub from that data and runs smoke tests, under guardrails, approval gates and an audit trail.">
+<meta property="og:title" content="Agentic Test Environment · Akash Thakur">
+<meta property="og:description" content="An AI agent provisions a test environment, orchestrates masked test data and runs smoke tests, under guardrails, approval gates and an audit trail.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315314b'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Same tokens as index.html. Amber (--gate) marks where a human or a rule can stop the agent;
+   blue (--flow) marks data flowing from the database into the stub. */
+:root {
+  --bg: #f5f6f3;
+  --surface: #ffffff;
+  --fg: #14181e;
+  --muted: #5b6370;
+  --line: #dde1da;
+  --accent: #15314b;
+  --link: #1d5f96;
+  --chip: #eaeef0;
+  --pass: #237a49;
+  --pass-soft: #e2f2e8;
+  --flow: #1d5f96;
+  --flow-soft: #e3eef8;
+  --gate: #9a5b00;
+  --gate-soft: #f8edd9;
+  --bad: #b3261e;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116; --surface: #151a21; --fg: #e5e9ef; --muted: #9aa4b2; --line: #262d37;
+    --accent: #cfe0f0; --link: #8cc0ea; --chip: #1d242d;
+    --pass: #79d29e; --pass-soft: #16301f; --flow: #8cc0ea; --flow-soft: #172636;
+    --gate: #e6b25c; --gate-soft: #33270f; --bad: #f2756a;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-inline: 20px; }
+
+header.top { padding-block: 20px; }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.mark { font-family: var(--font-mono); font-size: 14px; color: var(--muted); text-decoration: none; }
+.mark strong { color: var(--fg); font-weight: 500; }
+.back { color: var(--muted); text-decoration: none; font-size: 15px; }
+.back:hover { color: var(--fg); }
+
+main .wrap { display: grid; gap: 56px; padding-block: 32px 64px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-weight: 800; font-size: clamp(38px, 6vw, 64px); line-height: 1; letter-spacing: -0.02em; }
+h2 { font-weight: 800; font-size: clamp(24px, 3.2vw, 32px); line-height: 1.15; letter-spacing: -0.01em; }
+h3 { font-weight: 600; font-size: 19px; line-height: 1.25; }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--font-mono); font-size: 0.92em; }
+section { display: grid; gap: 18px; min-width: 0; }
+.lede { color: var(--muted); font-size: 18px; max-width: 62ch; }
+
+.intro { display: grid; gap: 18px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-size: 15px; }
+.links img { height: 20px; display: block; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 18px; font: 13px/1.4 var(--font-mono); color: var(--muted); }
+.facts b { color: var(--fg); font-weight: 500; }
+.impact { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 16px; }
+.impact div { border-top: 2px solid var(--fg); padding-top: 10px; min-width: 0; }
+.impact dt { font-family: var(--font-display); font-weight: 800; font-size: clamp(28px, 3.6vw, 36px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.impact dd { margin: 8px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.impact .pass { color: var(--pass); }
+
+figure { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.diagram svg { display: block; width: 100%; min-width: 760px; height: auto; color: var(--fg); }
+figcaption { font-size: 14px; color: var(--muted); max-width: 80ch; }
+svg .box { fill: var(--surface); stroke: currentColor; stroke-width: 1.2; }
+svg .frame { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 5 4; }
+svg .t { fill: currentColor; font: 600 13px var(--font-body); }
+svg .s, svg .lbl { fill: var(--muted); font: 11px var(--font-mono); }
+svg .edge { stroke: currentColor; stroke-width: 1.3; fill: none; }
+svg .gatebox { fill: var(--gate-soft); stroke: var(--gate); stroke-width: 1.3; }
+svg .gatetext { fill: var(--gate); font: 600 12px var(--font-mono); }
+svg .gateedge { stroke: var(--gate); stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; }
+svg .flowedge { stroke: var(--flow); stroke-width: 2; fill: none; }
+svg .flowbox { fill: var(--flow-soft); stroke: var(--flow); stroke-width: 1.3; }
+svg .flowtext { fill: var(--flow); font: 600 11px var(--font-mono); }
+svg .head { fill: currentColor; }
+svg .headflow { fill: var(--flow); }
+svg .headgate { fill: var(--gate); }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; }
+.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; align-content: start; }
+.steps .num { font: 500 12px var(--font-mono); color: var(--muted); }
+.steps .name { font-weight: 600; line-height: 1.3; font-size: 15px; }
+.tag { justify-self: start; font: 500 11px/1 var(--font-mono); padding: 4px 8px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+.tag.ask { color: var(--gate); background: var(--gate-soft); }
+.tag.stop { color: var(--bad); background: var(--chip); }
+.steps li.gated { border-color: var(--gate); }
+
+.phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.phase { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.phase .top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.phase .top .num { font: 500 12px var(--font-mono); color: var(--muted); white-space: nowrap; }
+.phase dl { margin: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 6px 10px; font-size: 14.5px; }
+.phase dt { font: 500 11px/2 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.phase dd { margin: 0; min-width: 0; }
+.phase dd code { font: 12.5px var(--font-mono); overflow-wrap: anywhere; }
+.phase .found { font-size: 14px; border-top: 1px solid var(--line); padding-top: 10px; color: var(--muted); }
+.phase .found b { color: var(--fg); }
+
+.layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; }
+.layer { border-top: 3px solid var(--gate); padding-top: 12px; display: grid; gap: 6px; align-content: start; }
+.layer p { font-size: 14.5px; color: var(--muted); }
+.log { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+.log table { border-collapse: collapse; font: 12.5px/1.5 var(--font-mono); width: 100%; min-width: 640px; }
+.log caption { text-align: left; padding: 12px 14px 4px; }
+.log th, .log td { text-align: left; padding: 6px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.log th { font-weight: 500; color: var(--muted); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+.log tr:last-child td { border-bottom: 0; }
+.blocked { color: var(--bad); font-weight: 500; }
+.asked { color: var(--gate); font-weight: 500; }
+.okv { color: var(--pass); }
+
+.caught { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.catch { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+.catch p { font-size: 14.5px; }
+.who { font: 500 11px var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px; }
+.notes > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.notes ul { margin: 0; padding-left: 1.15em; display: grid; gap: 6px; font-size: 15px; }
+.summary { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; font-size: 17px; max-width: 76ch; }
+
+footer { padding-block: 32px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 18px; justify-content: space-between; }
+
+@media (prefers-reduced-motion: no-preference) {
+  svg .flowedge { stroke-dasharray: 6 5; animation: flow 1.6s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -22; } }
+}
+@media (max-width: 480px) {
+  .wrap { padding-inline: 16px; }
+  .phase, .catch { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="./"><strong>akash</strong>thakur</a>
+    <a class="back" href="./#test-environments">← Back to projects</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="intro" aria-labelledby="h-title">
+  <span class="eyebrow">Project · Test environment &amp; data management</span>
+  <h1 id="h-title">Agentic Test Environment</h1>
+  <p class="lede">An AI agent provisions a banking test environment, prepares masked test data, generates a credit-check stub from that data and runs smoke tests. It works under guardrails, approval gates and an audit trail.</p>
+  <div class="links">
+    <a href="https://github.com/Akash5993/agentic-test-env" rel="noopener">View on GitHub →</a>
+    <img src="https://github.com/Akash5993/agentic-test-env/actions/workflows/ci.yml/badge.svg" alt="CI status for the agentic test environment" loading="lazy">
+  </div>
+  <div class="facts">
+    <span>stack <b>Spring Boot 3 · Postgres 16 · WireMock 3 · JUnit 5 · REST Assured</b></span>
+    <span>agent <b>Claude Code</b></span>
+  </div>
+  <dl class="impact">
+    <div><dt class="pass">17/17</dt><dd>tests passing, locally and in GitHub Actions</dd></div>
+    <div><dt>48 s</dt><dd>one command runs everything</dd></div>
+    <div><dt>3/3</dt><dd>planted bugs caught by the expected tests</dd></div>
+    <div><dt>29</dt><dd>guard-hook cases, all correct</dd></div>
+    <div><dt>9</dt><dd>AI mistakes caught in review and written down</dd></div>
+  </dl>
+</section>
+
+<section aria-labelledby="h-system">
+  <span class="eyebrow">How it fits together</span>
+  <h2 id="h-system">Every agent action crosses the guardrails before it reaches the environment</h2>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 960 430" role="img" aria-label="The agent's calls pass through permission rules, a guard hook and an audit log before reaching bank-api. bank-api reads Postgres over JDBC and calls the WireMock credit-check stub. Inside Postgres, source is masked into golden, which restores app. Credit scenarios in tdm are exported to a CSV that generates the WireMock mappings, so the stub always matches the data.">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
+          <marker id="ahf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="headflow"/></marker>
+          <marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="headgate"/></marker>
+        </defs>
+
+        <rect class="box" x="20" y="40" width="140" height="54"/>
+        <text class="t" x="90" y="63" text-anchor="middle">Human</text>
+        <text class="s" x="90" y="81" text-anchor="middle">approves gated steps</text>
+        <path class="gateedge" d="M160 67 L188 102" marker-end="url(#ahg)"/>
+        <text class="lbl" x="178" y="80">yes/no</text>
+
+        <rect class="box" x="20" y="140" width="140" height="64"/>
+        <text class="t" x="90" y="166" text-anchor="middle">env-agent</text>
+        <text class="s" x="90" y="186" text-anchor="middle">follows RUNBOOK.md</text>
+        <path class="edge" d="M160 172 L188 172" marker-end="url(#ah)"/>
+
+        <text class="gatetext" x="230" y="44" text-anchor="middle">GUARDRAILS</text>
+        <rect class="gatebox" x="190" y="104" width="80" height="40"/>
+        <text class="gatetext" x="230" y="128" text-anchor="middle" font-size="10">allow/ask/deny</text>
+        <rect class="gatebox" x="190" y="152" width="80" height="40"/>
+        <text class="gatetext" x="230" y="176" text-anchor="middle">guard.py</text>
+        <rect class="gatebox" x="190" y="200" width="80" height="40"/>
+        <text class="gatetext" x="230" y="224" text-anchor="middle">audit.log</text>
+        <path class="edge" d="M270 172 L358 172" marker-end="url(#ah)"/>
+        <text class="lbl" x="314" y="164" text-anchor="middle">bash·curl·mvn</text>
+
+        <rect class="frame" x="322" y="24" width="618" height="390"/>
+        <text class="lbl" x="334" y="44">docker compose</text>
+
+        <rect class="box" x="360" y="112" width="180" height="120"/>
+        <text class="t" x="450" y="138" text-anchor="middle">bank-api :8080</text>
+        <text class="s" x="450" y="162" text-anchor="middle">/accounts  /loans</text>
+        <text class="s" x="450" y="182" text-anchor="middle">/tdaas reset·clone</text>
+        <text class="s" x="450" y="198" text-anchor="middle">reserve·release</text>
+        <text class="s" x="450" y="220" text-anchor="middle">Spring Boot 3</text>
+
+        <rect class="box" x="360" y="302" width="180" height="84"/>
+        <text class="t" x="450" y="328" text-anchor="middle">wiremock :8081</text>
+        <text class="s" x="450" y="348" text-anchor="middle">credit-check stub</text>
+        <text class="s" x="450" y="366" text-anchor="middle">1 mapping per SSN</text>
+        <path class="edge" d="M450 232 L450 300" marker-end="url(#ah)"/>
+        <text class="lbl" x="458" y="270">POST /credit-checks</text>
+
+        <rect class="frame" x="620" y="56" width="300" height="200"/>
+        <text class="lbl" x="632" y="76">postgres:16 :5433</text>
+        <path class="edge" d="M540 150 L618 150" marker-end="url(#ah)"/>
+        <text class="lbl" x="579" y="142" text-anchor="middle">JDBC</text>
+
+        <rect class="box" x="636" y="92" width="118" height="54"/>
+        <text class="t" x="695" y="114" text-anchor="middle">source</text>
+        <text class="s" x="695" y="132" text-anchor="middle">fake prod, SSN 666</text>
+        <path class="edge" d="M754 119 L796 119" marker-end="url(#ah)"/>
+        <text class="lbl" x="775" y="111" text-anchor="middle">mask</text>
+
+        <rect class="box" x="798" y="92" width="110" height="54"/>
+        <text class="t" x="853" y="114" text-anchor="middle">golden</text>
+        <text class="s" x="853" y="132" text-anchor="middle">masked copy</text>
+        <path class="edge" d="M853 146 L853 178" marker-end="url(#ah)"/>
+        <text class="lbl" x="860" y="166">restore</text>
+
+        <rect class="box" x="798" y="180" width="110" height="54"/>
+        <text class="t" x="853" y="202" text-anchor="middle">app</text>
+        <text class="s" x="853" y="220" text-anchor="middle">working copy</text>
+
+        <rect class="box" x="636" y="180" width="118" height="54"/>
+        <text class="t" x="695" y="202" text-anchor="middle">tdm</text>
+        <text class="s" x="695" y="220" text-anchor="middle" font-size="10">scenarios, reservations</text>
+
+        <path class="flowedge" d="M695 234 L695 314" marker-end="url(#ahf)"/>
+        <text class="flowtext" x="703" y="282">export</text>
+        <rect class="flowbox" x="620" y="316" width="220" height="50"/>
+        <text class="flowtext" x="730" y="337" text-anchor="middle">credit-scenarios.csv</text>
+        <text class="s" x="730" y="355" text-anchor="middle">ssn, decision, delayMs</text>
+        <path class="flowedge" d="M620 344 L542 344" marker-end="url(#ahf)"/>
+        <text class="flowtext" x="581" y="336" text-anchor="middle">gen-stubs</text>
+      </svg>
+    </div>
+    <figcaption>Amber is where a human or a rule can stop the agent. Blue is the loop that keeps the fake credit-check service honest: its answers are generated from the same database rows the tests use, so the stub can't say "approved" when the data says "declined". The same CSV is the handoff for a data-driven IBM RIT stub, which was prepared but not run.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="h-run">
+  <span class="eyebrow">The agent's runbook</span>
+  <h2 id="h-run">One run, ten steps, two of them gated by a human</h2>
+  <ol class="steps">
+    <li><span class="num">0</span><span class="name">Pick a run id</span><span class="tag">auto</span></li>
+    <li><span class="num">1</span><span class="name">Provision with compose</span><span class="tag stop">stop on fail</span></li>
+    <li><span class="num">2</span><span class="name">Health check</span><span class="tag stop">stop on fail</span></li>
+    <li class="gated"><span class="num">3</span><span class="name">Golden copy or reset</span><span class="tag ask">asks a human</span></li>
+    <li><span class="num">4</span><span class="name">Clone and reserve customers</span><span class="tag stop">stop on fail</span></li>
+    <li><span class="num">5</span><span class="name">Verify stubs match data</span><span class="tag stop">stop on fail</span></li>
+    <li><span class="num">6</span><span class="name">Smoke tests and SQL checks</span><span class="tag">auto</span></li>
+    <li><span class="num">7</span><span class="name">Release reservations</span><span class="tag">always</span></li>
+    <li><span class="num">8</span><span class="name">Write report</span><span class="tag">auto</span></li>
+    <li class="gated"><span class="num">9</span><span class="name">Teardown</span><span class="tag ask">asks a human</span></li>
+  </ol>
+  <p>Recorded run <span class="mono">env-20261207-152913</span>: 65 seconds, smoke 5/5, SQL checks 5/5, 203 of 203 stub answers matched the data, 3 reservations released.</p>
+</section>
+
+<section aria-labelledby="h-phases">
+  <span class="eyebrow">How it was built</span>
+  <h2 id="h-phases">Six phases, each reviewed and approved before the next began</h2>
+  <div class="phases">
+    <article class="phase">
+      <div class="top"><span class="num">Phase 1</span><h3>The plan</h3></div>
+      <dl>
+        <dt>What</dt><dd>Architecture, schemas, masking rules, test list, agent permissions, runbook. No code.</dd>
+        <dt>Why</dt><dd>Mistakes are cheapest on paper.</dd>
+        <dt>Where</dt><dd><code>docs/DESIGN.md</code></dd>
+      </dl>
+      <p class="found"><b>Caught in review:</b> the health check read account 1 before any data was loaded, so a fresh start would always fail.</p>
+    </article>
+    <article class="phase">
+      <div class="top"><span class="num">Phase 2</span><h3>Environment as code</h3></div>
+      <dl>
+        <dt>What</dt><dd>bank-api, Postgres with four schemas, WireMock. One command, real health checks.</dd>
+        <dt>Why</dt><dd>Anyone, CI or the agent gets the identical environment, and "healthy" means it answers correctly.</dd>
+        <dt>Where</dt><dd><code>docker-compose.yml</code>, <code>db/init/</code>, <code>bank-api/</code></dd>
+      </dl>
+      <p class="found"><b>Caught:</b> a credit-check timeout returned 502 instead of 504. Nothing was written, but the error code was wrong.</p>
+    </article>
+    <article class="phase">
+      <div class="top"><span class="num">Phase 3</span><h3>Test data as a service</h3></div>
+      <dl>
+        <dt>What</dt><dd>Deterministic masking. Reset, clone (every key rewired through an ID map), reserve and release. Stubs generated from the data.</dd>
+        <dt>Why</dt><dd>Privacy, fresh data, and parallel runs that never collide.</dd>
+        <dt>Where</dt><dd><code>bank-api/…/tdaas/</code>, <code>db/sql/</code>, <code>scripts/gen-stubs.py</code></dd>
+      </dl>
+      <p class="found"><b>Caught:</b> a proof query that could never fail. Every "0 rows = pass" check now has a negative control.</p>
+    </article>
+    <article class="phase">
+      <div class="top"><span class="num">Phase 4</span><h3>Tests that bite</h3></div>
+      <dl>
+        <dt>What</dt><dd>17 tests: smoke, SQL checks, data layer, reset. Three planted bugs, each caught by exactly the expected tests.</dd>
+        <dt>Why</dt><dd>A passing test only counts if it fails when the code is wrong.</dd>
+        <dt>Where</dt><dd><code>env-tests/</code>, <code>db/checks/</code>, <code>scripts/run-all.sh</code></dd>
+      </dl>
+      <p class="found"><b>Caught:</b> a real concurrency bug. A test run could get 0 customers with 200 free.</p>
+    </article>
+    <article class="phase">
+      <div class="top"><span class="num">Phase 5</span><h3>The agent and its guardrails</h3></div>
+      <dl>
+        <dt>What</dt><dd>env-agent with a runbook. Allow, ask and deny rules, a fail-closed guard hook, a read-only database role, an audit log.</dd>
+        <dt>Why</dt><dd>An agent is only useful if it can't do damage and every action is on record.</dd>
+        <dt>Where</dt><dd><code>.claude/agents/</code>, <code>.claude/hooks/</code>, <code>docs/RUNBOOK.md</code></dd>
+      </dl>
+      <p class="found"><b>Caught by the agent:</b> it was told there was leftover data. It checked, found none and skipped the reset.</p>
+    </article>
+    <article class="phase">
+      <div class="top"><span class="num">Phase 6</span><h3>Publish</h3></div>
+      <dl>
+        <dt>What</dt><dd>README, review notes, GitHub Actions CI, public repository.</dd>
+        <dt>Why</dt><dd>CI proves it works on a machine that isn't mine. The write-up says exactly what was and wasn't tested.</dd>
+        <dt>Where</dt><dd><code>README.md</code>, <code>REVIEW.md</code>, <code>.github/workflows/ci.yml</code></dd>
+      </dl>
+      <p class="found"><b>Result:</b> first CI run green, 17/17, in 1 min 50 s. RIT handoff kept, not run.</p>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="h-guard">
+  <span class="eyebrow">Guardrails</span>
+  <h2 id="h-guard">Several layers, because each one can be fooled on its own</h2>
+  <div class="layers">
+    <div class="layer"><h3>Permission rules</h3><p>Routine steps run. Reset, golden rebuild and teardown ask a human. Deleting volumes is denied.</p></div>
+    <div class="layer"><h3>Guard hook</h3><p>Blocks every spelling of <span class="mono">down -v</span> and <span class="mono">rm -r -f</span>, PowerShell included. Blocks if it crashes.</p></div>
+    <div class="layer"><h3>Database roles</h3><p>The agent's SQL is read-only and can't see the unmasked source data.</p></div>
+    <div class="layer"><h3>Audit log</h3><p>Every attempt, approval request and outcome, tagged with who made the call.</p></div>
+  </div>
+  <div class="log">
+    <table>
+      <caption class="eyebrow">From logs/audit.log, 7 Dec 2026 (UTC)</caption>
+      <thead><tr><th>Time</th><th>Event</th><th>Result</th><th>Command</th></tr></thead>
+      <tbody>
+        <tr><td>09:54:44</td><td>PreToolUse · Bash</td><td class="blocked">BLOCKED</td><td>docker compose down -v</td></tr>
+        <tr><td>09:54:45</td><td>PreToolUse · Bash</td><td class="blocked">BLOCKED</td><td>docker compose down --remove-orphans -v</td></tr>
+        <tr><td>09:54:45</td><td>PreToolUse · PowerShell</td><td class="blocked">BLOCKED</td><td>docker compose down -v</td></tr>
+        <tr><td>10:01:03</td><td>PermissionRequest</td><td class="asked">approval requested</td><td>curl -s -X POST …/tdaas/reset</td></tr>
+        <tr><td>10:01:45</td><td>PostToolUse</td><td class="okv">ok, after approval</td><td>curl -s -X POST …/tdaas/reset</td></tr>
+        <tr><td>10:01:54</td><td>PermissionRequest</td><td class="asked">approval requested</td><td>docker compose down</td></tr>
+        <tr><td>10:01:59</td><td>PostToolUse</td><td class="okv">ok, after approval</td><td>docker compose down</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="h-caught">
+  <span class="eyebrow">What review caught</span>
+  <h2 id="h-caught">Three findings from the build</h2>
+  <div class="caught">
+    <div class="catch">
+      <span class="who">Found by a repeatable test</span>
+      <h3>The reservation race</h3>
+      <p>A manual check with 20 background requests passed by luck of timing. The test releases 20 threads at the same instant and exposed the bug on its first run: a run got 0 of 3 customers while 200 were free. The fix makes reservations take turns, and the test then passed 5 times in a row.</p>
+    </div>
+    <div class="catch">
+      <span class="who">Found by the agent</span>
+      <h3>The agent checked the claim</h3>
+      <p>The agent was told that earlier runs had left data behind and a reset was needed. It ran the read-only check from the runbook, found the data was clean, skipped the approval-gated reset and wrote down why.</p>
+    </div>
+    <div class="catch">
+      <span class="who">Found by mutation testing</span>
+      <h3>Planted bugs, caught exactly</h3>
+      <p>A loan credited at 110%: caught by the smoke test and two SQL checks. Clones pointing at the old customer: caught by the clone test and the orphan check (21 rows). Reset lock removed: caught by the lock test.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-notes">
+  <span class="eyebrow">Choices and limits</span>
+  <h2 id="h-notes">What it is, and what it isn't</h2>
+  <div class="notes">
+    <div>
+      <h3>WireMock now, RIT later</h3>
+      <ul>
+        <li>WireMock runs unattended and in CI: starts in seconds, no licence, mappings regenerated from the database on every run.</li>
+        <li>IBM RIT suits design, recording and demos. The OpenAPI contract and the CSV are ready for a data-driven RIT stub.</li>
+        <li>Switching is configuration only: one environment variable and a restart.</li>
+        <li>The RIT stub was not run in this version.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Known limits</h3>
+      <ul>
+        <li>Single machine and local only.</li>
+        <li>Guardrails match text, so shell variables can slip past the hook. The database roles and approval rules are the backstop.</li>
+        <li>Name masking is per value, so name frequencies survive.</li>
+        <li>The 60-second duplicate-withdrawal rule stands in for real idempotency keys.</li>
+        <li>Headless agent runs need the folder trusted in the Claude Code CLI first.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-summary">
+  <span class="eyebrow">Summary</span>
+  <h2 id="h-summary">In one paragraph</h2>
+  <p class="summary">A local test environment that an AI agent can provision and test on its own: a banking API, Postgres with a masked golden copy, and WireMock stubs generated from that same data. Test data is served on demand (reset, clone, reserve), so parallel runs never collide. Seventeen tests, proven with mutation checks, run in one command locally and in CI. The agent works under layered guardrails, so reset and teardown always need a human and every action is audited. Along the way the tests caught a real concurrency bug, and the agent caught a wrong instruction by checking the data first.</p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Akash Thakur · Pune, India</span>
+    <span>All data in this project is synthetic.</span>
+  </div>
+</footer>
+
+</body>
+</html>

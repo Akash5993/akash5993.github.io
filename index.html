@@ -477,6 +477,41 @@ Tests run: 10, Failures: 0, Errors: 0
     </div>
   </section>
 
+  <section class="block" id="test-environments">
+    <div class="wrap">
+      <div class="block-head">
+        <h2>Test environments &amp; data</h2>
+        <p>Beyond test scripts: an environment that provisions itself, serves masked test data on demand and is operated by an AI agent under guardrails.</p>
+      </div>
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-top">
+            <h3>Agentic Test Environment</h3>
+            <span class="status pass">17 tests passing</span>
+          </div>
+          <p class="what">An AI agent provisions a banking test environment, prepares masked test data, generates a credit-check stub from that data and runs smoke tests, with approval gates and an audit trail.</p>
+          <ul class="points">
+            <li>Environment as code: Spring Boot API, Postgres and WireMock, with health checks that prove each service answers correctly</li>
+            <li>Test Data as a Service: deterministic masking into a golden copy, plus reset, clone and reserve, so parallel runs never share data</li>
+            <li>The WireMock stub is generated from the same database rows the tests use, so it can't disagree with the data</li>
+            <li>One command runs 17 tests (API smoke, SQL checks, data layer), mutation-checked with three planted bugs</li>
+            <li>Claude Code agent follows a runbook; reset and teardown need human approval, volume deletion is blocked, and every action is audited</li>
+          </ul>
+          <ul class="chips">
+            <li>Java 17</li><li>Spring Boot 3</li><li>PostgreSQL</li><li>WireMock</li><li>Docker Compose</li><li>REST Assured</li><li>JUnit 5</li><li>Claude Code</li><li>GitHub Actions</li>
+          </ul>
+          <div class="card-foot">
+            <a href="agentic-test-env.html">Read the visual explainer →</a>
+            <a href="https://github.com/Akash5993/agentic-test-env" rel="noopener">View on GitHub →</a>
+            <img src="https://github.com/Akash5993/agentic-test-env/actions/workflows/ci.yml/badge.svg" alt="CI status for the agentic test environment" loading="lazy">
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="apps">
     <div class="wrap">
       <div class="block-head">
